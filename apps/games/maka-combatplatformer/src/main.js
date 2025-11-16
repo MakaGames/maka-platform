@@ -2,39 +2,62 @@ import { renderPlayScene } from './scenes/Play/index.js';
 import { renderCreateScene } from './scenes/Create/index.js';
 import { renderJoinCustomScene } from './scenes/JoinCustom/index.js';
 
-const sceneRoot = document.getElementById('scene-root');
-const buttons = document.querySelectorAll('[data-scene]');
+const root = document.getElementById('root');
 
-const sceneHandlers = {
-  play: renderPlayScene,
-  create: renderCreateScene,
-  'join-custom': renderJoinCustomScene,
+const appContainer = document.createElement('div');
+appContainer.style.fontFamily = 'sans-serif';
+appContainer.style.padding = '20px';
+appContainer.style.maxWidth = '480px';
+appContainer.style.margin = '0 auto';
+
+const header = document.createElement('h1');
+header.textContent = 'Maka Combat Platformer';
+
+const buttonRow = document.createElement('div');
+buttonRow.style.display = 'flex';
+buttonRow.style.gap = '8px';
+buttonRow.style.marginBottom = '16px';
+
+const sceneContainer = document.createElement('div');
+sceneContainer.style.border = '1px solid #ccc';
+sceneContainer.style.borderRadius = '8px';
+sceneContainer.style.padding = '24px';
+sceneContainer.style.minHeight = '120px';
+
+const scenes = {
+  Play: renderPlayScene,
+  Create: renderCreateScene,
+  'Join Custom': renderJoinCustomScene,
 };
+
+const buttons = Object.entries(scenes).map(([label, sceneRenderer]) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.addEventListener('click', () => {
+    renderScene(sceneRenderer);
+    setActiveButton(button);
+  });
+  return button;
+});
 
 function setActiveButton(activeButton) {
   buttons.forEach((button) => {
-    button.classList.toggle('is-active', button === activeButton);
+    button.disabled = button === activeButton;
   });
 }
 
-function renderScene(sceneKey, button) {
-  const handler = sceneHandlers[sceneKey];
-
-  if (!handler) {
-    sceneRoot.textContent = 'Scene not available.';
-    setActiveButton(null);
-    return;
-  }
-
-  handler(sceneRoot);
-  setActiveButton(button);
+function renderScene(sceneRenderer) {
+  sceneContainer.innerHTML = '';
+  sceneRenderer(sceneContainer);
 }
 
-buttons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const sceneKey = button.getAttribute('data-scene');
-    renderScene(sceneKey, button);
-  });
-});
+buttons.forEach((button) => buttonRow.appendChild(button));
 
-sceneRoot.textContent = 'Select a mode to begin.';
+appContainer.appendChild(header);
+appContainer.appendChild(buttonRow);
+appContainer.appendChild(sceneContainer);
+root.appendChild(appContainer);
+
+renderScene(renderPlayScene);
+setActiveButton(buttons[0]);
