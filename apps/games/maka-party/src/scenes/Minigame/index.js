@@ -1,14 +1,13 @@
-export const createMinigameScene = () => {
-  const wrapper = document.createElement('div');
+export function createMinigameScene() {
+  const container = document.createElement('div');
 
   const heading = document.createElement('h2');
   heading.textContent = 'Minigame Scene';
-  heading.style.marginTop = '0';
-  wrapper.appendChild(heading);
+  container.appendChild(heading);
 
   const description = document.createElement('p');
-  description.textContent = 'Fast-paced Maka Party minigames will live here soon.';
-  wrapper.appendChild(description);
+  description.textContent = 'Minigame previews will appear here once they are ready.';
+  container.appendChild(description);
 
-  return wrapper;
-};
+  return container;
+}
