@@ -1,11 +1,100 @@
-﻿<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Maka Combat Platformer</title>
+    <style>
+      :root {
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #0d1b2a;
+        background-color: #f4f7fb;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #edf2fb 0%, #d7e3fc 100%);
+      }
+
+      #app {
+        width: min(640px, 90vw);
+        background: #ffffff;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.15);
+        border-radius: 18px;
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2rem;
+        color: #1f2933;
+        letter-spacing: 0.02em;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1rem;
+      }
+
+      .controls button {
+        border: none;
+        border-radius: 999px;
+        padding: 0.85rem 1.25rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2933;
+        background: #dbeafe;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      }
+
+      .controls button:hover,
+      .controls button:focus-visible {
+        background: #3b82f6;
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+
+      .controls button.is-active {
+        background: #1d4ed8;
+        color: #ffffff;
+      }
+
+      #scene-root {
+        min-height: 140px;
+        border: 2px dashed #cbd5f5;
+        border-radius: 16px;
+        padding: 1.5rem;
+        background: #f8fbff;
+        font-size: 1.1rem;
+        color: #334155;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="app">
+      <header>
+        <h1>Maka Combat Platformer</h1>
+      </header>
+      <div class="controls">
+        <button type="button" data-scene="play">Play</button>
+        <button type="button" data-scene="create">Create</button>
+        <button type="button" data-scene="join-custom">Join Custom</button>
+      </div>
+      <section id="scene-root">Select a mode to begin.</section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
