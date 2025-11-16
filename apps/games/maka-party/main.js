@@ -1,6 +1,6 @@
-import { createLobbyScene } from './scenes/Lobby/index.js';
-import { createBoardScene } from './scenes/Board/index.js';
-import { createMinigameScene } from './scenes/Minigame/index.js';
+import { createLobbyScene } from './src/scenes/Lobby/index.js';
+import { createBoardScene } from './src/scenes/Board/index.js';
+import { createMinigameScene } from './src/scenes/Minigame/index.js';
 
 const appRoot = document.getElementById('app');
 
