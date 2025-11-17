@@ -1,3 +1,5 @@
+import portalDemoData from '../../game/portals/PortalDemoData';
+
 export default function renderHouseInterior() {
   const container = document.createElement('div');
 
@@ -32,6 +34,51 @@ export default function renderHouseInterior() {
   }
 
   container.appendChild(grid);
+
+  const portalsTitle = document.createElement('h3');
+  portalsTitle.textContent = 'Portals';
+  portalsTitle.style.marginBottom = '8px';
+  container.appendChild(portalsTitle);
+
+  const portalsContainer = document.createElement('div');
+  portalsContainer.style.display = 'flex';
+  portalsContainer.style.gap = '12px';
+  portalsContainer.style.flexWrap = 'wrap';
+
+  portalDemoData.forEach((portal) => {
+    const portalCard = document.createElement('div');
+    portalCard.style.width = '140px';
+    portalCard.style.height = '120px';
+    portalCard.style.borderRadius = '12px';
+    portalCard.style.border = '2px solid #8c8c8c';
+    portalCard.style.background = '#fff';
+    portalCard.style.display = 'flex';
+    portalCard.style.flexDirection = 'column';
+    portalCard.style.alignItems = 'center';
+    portalCard.style.justifyContent = 'center';
+    portalCard.style.gap = '6px';
+    portalCard.style.cursor = 'pointer';
+    portalCard.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.1)';
+
+    const art = document.createElement('div');
+    art.style.fontSize = '28px';
+    art.textContent = portal.art || '🌀';
+    portalCard.appendChild(art);
+
+    const label = document.createElement('div');
+    label.style.fontWeight = '600';
+    label.style.textAlign = 'center';
+    label.textContent = portal.label;
+    portalCard.appendChild(label);
+
+    portalCard.addEventListener('click', () => {
+      console.log(`Would launch ${portal.id}`);
+    });
+
+    portalsContainer.appendChild(portalCard);
+  });
+
+  container.appendChild(portalsContainer);
 
   return container;
 }
