@@ -1,4 +1,4 @@
-import PortalDefinition from './PortalDefinition';
+import PortalDefinition from './PortalDefinition.js';
 
 const portalDemoData = [
   new PortalDefinition({

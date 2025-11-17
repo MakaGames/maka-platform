@@ -1,4 +1,4 @@
-import portalDemoData from '../../game/portals/PortalDemoData';
+import portalDemoData from '../../game/portals/PortalDemoData.js';
 
 export default function renderHouseInterior() {
   const container = document.createElement('div');
