@@ -1,1 +1,7 @@
-{} 
+{
+  "name": "maka-moba",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
